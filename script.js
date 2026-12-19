@@ -126,9 +126,9 @@ function iniciarInteratividade() {
 
 function criarEstrelas() {
   const container = document.getElementById("estrelas");
-  const mobile = window.innerWidth <= 760;
-  const total = mobile ? 68 : 125;
-  const diamantes = mobile ? 7 : 13;
+  const mobile = window.innerWidth <= 760 || window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  const total = mobile ? 28 : 125;
+  const diamantes = mobile ? 4 : 13;
 
   for (let i = 0; i < total; i++) {
     const estrela = document.createElement("span");
@@ -188,7 +188,9 @@ function iniciarNeve() {
 
   const canvas = document.getElementById("neve");
   const ctx = canvas.getContext("2d");
+  const isMobileTouch = window.innerWidth <= 760 || window.matchMedia("(hover: none) and (pointer: coarse)").matches;
   let largura = 0, altura = 0, flocos = [], vagalumes = [];
+  let ultimoFrame = 0, rafId = 0, inicializado = false;
 
   // 1) Sprite pré-renderizado: bokeh de neve em primeiro plano
   const spriteBokeh = document.createElement("canvas");
@@ -298,21 +300,24 @@ function iniciarNeve() {
   function redimensionar() {
     const novaLargura = window.innerWidth;
     const novaAltura = window.innerHeight;
+    // Ignora mudanças só de altura no mobile (teclado virtual / barra de endereço)
+    if (inicializado && isMobileTouch && novaLargura === largura) return;
     if (novaLargura === largura && Math.abs(novaAltura - altura) < 180) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = isMobileTouch ? 1 : Math.min(window.devicePixelRatio || 1, 2);
     largura = novaLargura;
     altura = novaAltura;
+    inicializado = true;
     canvas.width = largura * dpr;
     canvas.height = altura * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const mobile = largura <= 760;
-    const limite = mobile ? 85 : 220;
+    const mobile = isMobileTouch || largura <= 760;
+    const limite = isMobileTouch ? 46 : (mobile ? 85 : 220);
     const total = Math.min(limite, Math.floor((largura * altura) / 6800));
-    const totalCristais = mobile ? 7 : 16;
-    const totalBokeh = mobile ? 6 : 12;
-    const totalOuro = mobile ? 10 : 22;
+    const totalCristais = isMobileTouch ? 4 : (mobile ? 7 : 16);
+    const totalBokeh = isMobileTouch ? 3 : (mobile ? 6 : 12);
+    const totalOuro = isMobileTouch ? 6 : (mobile ? 10 : 22);
 
     flocos = [];
     for (let i = 0; i < total; i++) flocos.push(novoFloco(true, "neve"));
@@ -323,15 +328,26 @@ function iniciarNeve() {
     for (let g = 0; g < totalOuro; g++) vagalumes.push(novoVagalume(true));
   }
 
-  function desenhar() {
+  function desenhar(agora) {
+    if (document.hidden) {
+      rafId = 0;
+      return;
+    }
+
+    rafId = requestAnimationFrame(desenhar);
+
+    if (isMobileTouch && agora - ultimoFrame < 32) return;
+    ultimoFrame = agora;
+
+    const passo = isMobileTouch ? 1.6 : 1;
     ctx.clearRect(0, 0, largura, altura);
 
     // Brilhos dourados suaves subindo do horizonte
     for (const v of vagalumes) {
-      v.fase += 0.012;
-      v.pulso += 0.022;
-      v.y += v.vy;
-      v.x += Math.sin(v.fase) * v.amplitude;
+      v.fase += 0.012 * passo;
+      v.pulso += 0.022 * passo;
+      v.y += v.vy * passo;
+      v.x += Math.sin(v.fase) * v.amplitude * passo;
 
       if (v.y < altura * 0.24) {
         Object.assign(v, novoVagalume(false));
@@ -348,9 +364,9 @@ function iniciarNeve() {
 
     // Flocos de neve, cristais e bokeh
     for (const f of flocos) {
-      f.fase += 0.01;
-      f.y += f.vy;
-      f.x += Math.sin(f.fase) * f.amplitude + 0.14;
+      f.fase += 0.01 * passo;
+      f.y += f.vy * passo;
+      f.x += (Math.sin(f.fase) * f.amplitude + 0.14) * passo;
 
       const margem = f.tipo === "bokeh" ? 26 : 16;
       if (f.y > altura + margem) Object.assign(f, novoFloco(false, f.tipo));
@@ -361,7 +377,7 @@ function iniciarNeve() {
         ctx.drawImage(spriteBokeh, f.x - f.r, f.y - f.r, f.r * 2, f.r * 2);
         ctx.globalAlpha = 1;
       } else if (f.tipo === "cristal") {
-        f.rot += f.vrot;
+        f.rot += f.vrot * passo;
         ctx.save();
         ctx.globalAlpha = f.alpha;
         ctx.translate(f.x, f.y);
@@ -375,13 +391,18 @@ function iniciarNeve() {
         ctx.fill();
       }
     }
-
-    requestAnimationFrame(desenhar);
   }
+
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && !rafId) {
+      ultimoFrame = performance.now();
+      rafId = requestAnimationFrame(desenhar);
+    }
+  });
 
   redimensionar();
   window.addEventListener("resize", redimensionar);
-  desenhar();
+  rafId = requestAnimationFrame(desenhar);
 }
 
 function soltarConfete() {

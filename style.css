@@ -67,6 +67,7 @@ body {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  contain: layout style paint;
   background:
     radial-gradient(ellipse 85% 50% at 50% 62%, rgba(255, 196, 112, 0.14), transparent 70%),
     radial-gradient(ellipse 90% 55% at 78% 14%, rgba(62, 108, 186, 0.28), transparent 68%),
@@ -219,6 +220,11 @@ body {
 @keyframes cintilar {
   from { opacity: 0.2;  transform: scale(0.7); }
   to   { opacity: 0.98; transform: scale(1); }
+}
+
+@keyframes cintilar-suave {
+  from { opacity: 0.25; }
+  to   { opacity: 0.95; }
 }
 
 @keyframes cintilar-diamante {
@@ -390,6 +396,7 @@ body {
 }
 
 .barquinho-rota {
+  will-change: transform;
   animation: navegar-barco 38s linear infinite;
   animation-delay: -16s;
 }
@@ -622,6 +629,7 @@ body {
 .card {
   position: relative;
   z-index: 2;
+  isolation: isolate;
   width: 100%;
   max-width: 464px;
   padding: 64px 42px 44px;
@@ -917,18 +925,30 @@ input {
   letter-spacing: 0.42em;
   text-indent: 0.42em;
   color: var(--ouro-brilho);
-  background:
-    radial-gradient(ellipse 80% 70% at 50% 50%, rgba(16, 26, 52, 0.88), rgba(4, 9, 22, 0.94));
+  -webkit-text-fill-color: var(--ouro-brilho);
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: #091229;
+  background-image: linear-gradient(180deg, #0e1a36 0%, #070e20 100%);
   border: none;
   border-radius: 16px;
   outline: none;
   caret-color: var(--ouro-claro);
   box-shadow: inset 0 3px 12px rgba(0, 0, 0, 0.62);
-  transition: background 0.25s;
+  transition: background-color 0.25s;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 100px #091229 inset, inset 0 3px 12px rgba(0, 0, 0, 0.62);
+  -webkit-text-fill-color: var(--ouro-brilho);
+  caret-color: var(--ouro-claro);
 }
 
 input::placeholder {
   color: rgba(253, 247, 236, 0.54);
+  -webkit-text-fill-color: rgba(253, 247, 236, 0.54);
   letter-spacing: 0.55em;
   text-indent: 0.55em;
 }
@@ -977,17 +997,17 @@ input::placeholder {
   content: "";
   position: absolute;
   top: 0;
-  left: -65%;
+  left: 0;
   width: 42%;
   height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
-  transform: skewX(-22deg);
+  transform: translateX(-160%) skewX(-22deg);
   animation: reflexo 4.2s ease-in-out infinite;
 }
 
 @keyframes reflexo {
-  0%, 62% { left: -65%; }
-  100%    { left: 135%; }
+  0%, 62% { transform: translateX(-160%) skewX(-22deg); }
+  100%    { transform: translateX(360%) skewX(-22deg); }
 }
 
 @media (hover: hover) {
@@ -1413,6 +1433,99 @@ input::placeholder {
   }
 }
 
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  body {
+    min-height: 100svh;
+  }
+
+  /* Evita redimensionamento do cenário quando o teclado/barra do celular abre */
+  .cenario {
+    height: 100vh;
+    height: 100lvh;
+    bottom: auto;
+  }
+
+  /* Remove backdrop-filter e ruído SVG que causam flickering e caixa escura no mobile */
+  .card {
+    background-color: rgba(11, 15, 32, 0.94);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .card::before {
+    display: none;
+  }
+
+  /* Troca blurs gigantes animados por gradientes radiais leves sem filtro GPU */
+  .aurora span {
+    filter: none;
+    animation: none;
+    opacity: 0.34;
+  }
+
+  .aurora span:nth-child(1) {
+    background: radial-gradient(ellipse at center, rgba(25, 179, 148, 0.72) 0%, rgba(43, 108, 196, 0.35) 45%, transparent 72%);
+  }
+
+  .aurora span:nth-child(2) {
+    background: radial-gradient(ellipse at center, rgba(86, 60, 201, 0.68) 0%, rgba(31, 153, 139, 0.32) 45%, transparent 72%);
+  }
+
+  .aurora span:nth-child(3) {
+    opacity: 0.22;
+    background: radial-gradient(ellipse at center, rgba(158, 40, 82, 0.6) 0%, rgba(212, 123, 74, 0.26) 46%, transparent 72%);
+  }
+
+  .aurora span:nth-child(4) {
+    opacity: 0.24;
+    background: radial-gradient(ellipse at center, rgba(40, 85, 158, 0.68) 0%, transparent 70%);
+  }
+
+  .aurora-ondas {
+    filter: none;
+    opacity: 0.26;
+  }
+
+  .onda-aurora {
+    animation: none;
+  }
+
+  /* Desativa filtros SVG e drop-shadows caros durante animação */
+  [filter="url(#brilho)"] {
+    filter: none;
+  }
+
+  .floresta-borda,
+  .ramo-topo,
+  .estrela-diamante,
+  h1 {
+    filter: none;
+  }
+
+  h1,
+  .janela,
+  .fumaca,
+  .reflexo-agua {
+    animation: none;
+  }
+
+  .estrela {
+    animation-name: cintilar-suave;
+  }
+
+  #pisca-pisca li {
+    box-shadow: 0 2px 10px 1px var(--cor);
+  }
+
+  .nuvens-ceu-esq,
+  .paisagem,
+  .floresta-esq,
+  .floresta-dir {
+    transform: none;
+    transition: none;
+  }
+}
+
 @media (max-width: 760px) {
   .enfeite {
     display: none;
@@ -1420,7 +1533,8 @@ input::placeholder {
 
   .enfeite.enfeite-ponta {
     display: block;
-    scale: 0.72;
+    transform: scale(0.72);
+    animation: none;
   }
 
   .floresta-borda {
@@ -1443,8 +1557,9 @@ input::placeholder {
   .cena-lua {
     top: 44px;
     right: 28px;
-    scale: 0.66;
+    transform: scale(0.66);
     transform-origin: top right;
+    transition: none;
   }
 }
 
@@ -1473,8 +1588,6 @@ input::placeholder {
   .card {
     padding: 52px 22px 34px;
     border-radius: 26px;
-    -webkit-backdrop-filter: blur(16px) saturate(145%);
-    backdrop-filter: blur(16px) saturate(145%);
   }
 
   .moldura-interna {
