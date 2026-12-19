@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#050816">
+  <title>Choco Oculto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= CENÁRIO NOTURNO IMERSIVO ================= -->
+  <div class="cenario" aria-hidden="true">
+    <!-- Nebulosa / Via Láctea, Aurora Boreal e Brilho Quente do Vale -->
+    <div class="poeira-estelar"></div>
+    <div class="aurora">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <svg class="aurora-ondas" viewBox="0 0 1600 420" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="g-cortina-1" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#3bf5c8" stop-opacity="0"/>
+          <stop offset="0.22" stop-color="#2ee2b7" stop-opacity="0.34"/>
+          <stop offset="0.58" stop-color="#357de8" stop-opacity="0.18"/>
+          <stop offset="1" stop-color="#623de0" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="g-cortina-2" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#f0a36a" stop-opacity="0"/>
+          <stop offset="0.24" stop-color="#d45b88" stop-opacity="0.2"/>
+          <stop offset="0.62" stop-color="#6e48e6" stop-opacity="0.16"/>
+          <stop offset="1" stop-color="#6e48e6" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="g-cortina-3" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#52e5c4" stop-opacity="0"/>
+          <stop offset="0.3" stop-color="#48c6ef" stop-opacity="0.22"/>
+          <stop offset="0.7" stop-color="#4c35b5" stop-opacity="0.1"/>
+          <stop offset="1" stop-color="#2a1d6e" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path class="onda-aurora o1" fill="url(#g-cortina-1)" d="M-100,210 C210,115 510,255 830,165 C1140,80 1370,195 1700,130 L1700,0 L-100,0 Z"/>
+      <path class="onda-aurora o2" fill="url(#g-cortina-2)" d="M-100,265 C220,190 560,120 900,205 C1210,280 1420,160 1700,205 L1700,10 L-100,10 Z"/>
+      <path class="onda-aurora o3" fill="url(#g-cortina-3)" d="M-100,175 C280,235 640,95 980,175 C1260,235 1470,120 1700,155 L1700,0 L-100,0 Z"/>
+    </svg>
+
+    <!-- Feixes suaves de luar diagonal -->
+    <div class="feixes-luar"></div>
+    <div class="brilho-horizonte"></div>
+
+    <!-- Campo estelar & estrelas cadentes -->
+    <div id="estrelas"></div>
+    <div class="estrela-cadente c1"></div>
+    <div class="estrela-cadente c2"></div>
+
+    <!-- Nuvens atmosféricas da esquerda para equilibrar o céu -->
+    <svg class="nuvens-ceu-esq" viewBox="0 0 520 180">
+      <defs>
+        <linearGradient id="g-nuvem-esq" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#cfe0fa" stop-opacity="0.16"/>
+          <stop offset="0.5" stop-color="#5d7eb2" stop-opacity="0.1"/>
+          <stop offset="1" stop-color="#10203f" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path class="nuvem n1" fill="url(#g-nuvem-esq)" d="M24,118 C48,116 64,96 92,98 C110,74 152,72 174,94 C198,88 224,98 238,114 C264,115 282,126 284,138 L8,138 C10,126 16,119 24,118 Z"/>
+      <path class="nuvem n2" fill="url(#g-nuvem-esq)" opacity=".75" d="M190,68 C210,67 224,54 246,55 C260,40 288,40 304,54 C324,52 342,61 350,73 L172,73 C175,69 182,68 190,68 Z"/>
+    </svg>
+
+    <!-- Lua cheia, halo luminoso, nuvens prateadas e silhueta do trenó -->
+    <div class="cena-lua">
+      <div class="lua">
+        <span class="lua-halo"></span>
+        <span class="lua-anel"></span>
+      </div>
+
+      <svg class="nuvens-treno" viewBox="0 0 380 170">
+        <defs>
+          <linearGradient id="g-nuvem-luar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff6df" stop-opacity="0.34"/>
+            <stop offset="0.38" stop-color="#9cb7e0" stop-opacity="0.2"/>
+            <stop offset="1" stop-color="#152c52" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="g-rastro-ouro" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ffe8a3" stop-opacity="0"/>
+            <stop offset="0.55" stop-color="#ffe8a3" stop-opacity="0.55"/>
+            <stop offset="1" stop-color="#fff9e2" stop-opacity="0.15"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Nuvem alta banhada pelo luar -->
+        <path class="nuvem n2" fill="url(#g-nuvem-luar)" d="M220,44 C234,44 244,34 258,35 C268,25 288,25 298,35 C312,34 325,41 330,50 L204,50 C206,46 212,44 220,44 Z"/>
+        <path class="nuvem n1" fill="url(#g-nuvem-luar)" opacity=".65" d="M40,124 C58,123 70,111 88,112 C100,98 126,98 138,111 C154,109 168,117 176,128 L24,128 C26,125 32,124 40,124 Z"/>
+
+        <!-- Silhueta poética do trenó & renas cruzando a face iluminada da lua -->
+        <g class="grupo-treno">
+          <path d="M138,96 Q196,79 254,73" fill="none" stroke="url(#g-rastro-ouro)" stroke-width="1.5" stroke-dasharray="1.5 3.5" stroke-linecap="round"/>
+          <circle cx="162" cy="89" r="1.2" fill="#fff2c2" opacity=".65"/>
+          <circle cx="192" cy="81" r="1.5" fill="#fff2c2" opacity=".85"/>
+          <circle cx="224" cy="76" r="1.3" fill="#fff2c2" opacity=".92"/>
+
+          <g fill="#0a1730" opacity=".9" transform="translate(252, 58) rotate(-7) scale(0.68)">
+            <path d="M0,22 C3,22 5,15 11,15 L23,15 C26,15 28,11 31,10 L33,17 C33,21 29,24 25,24 L6,24 C2,24 0,23 0,22 Z"/>
+            <path d="M-2,27 C4,28 24,28 34,25 C37,24 39,21 37,20 C36,22 34,23 30,24 L4,25 C1,25 -1,24 -2,27 Z"/>
+            <circle cx="19" cy="11" r="3.2"/>
+            <path d="M14,16 C14,12 22,12 23,16 Z"/>
+            <circle cx="10" cy="13" r="4.2"/>
+            <path d="M24,14 Q42,16 58,12 Q75,14 92,10" fill="none" stroke="#0a1730" stroke-width="1" opacity=".7"/>
+            <g transform="translate(46, 5)">
+              <ellipse cx="9" cy="9" rx="7" ry="3.4" transform="rotate(-8 9 9)"/>
+              <path d="M14,7 L18,2 L21,3 L17,8 Z"/>
+              <path d="M18,2 L16,-3 M18,2 L20,-3 M17,-1 L14,-2" stroke="#0a1730" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M4,11 L0,17 M6,11 L4,17 M13,10 L16,16 M15,9 L20,14" stroke="#0a1730" stroke-width="1.3" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(72, 2)">
+              <ellipse cx="9" cy="9" rx="6.8" ry="3.2" transform="rotate(-10 9 9)"/>
+              <path d="M14,7 L18,2 L21,3 L17,8 Z"/>
+              <path d="M18,2 L16,-3 M18,2 L20,-3" stroke="#0a1730" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M4,11 L-1,16 M6,11 L4,17 M13,10 L17,15 M15,9 L21,13" stroke="#0a1730" stroke-width="1.3" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(97, -1)">
+              <ellipse cx="9" cy="9" rx="6.5" ry="3.1" transform="rotate(-11 9 9)"/>
+              <path d="M14,7 L18,2 L21,3 L17,8 Z"/>
+              <path d="M18,2 L16,-3 M18,2 L20,-3" stroke="#0a1730" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M4,11 L0,16 M13,10 L18,15 M15,9 L21,12" stroke="#0a1730" stroke-width="1.3" stroke-linecap="round"/>
+              <circle cx="21.5" cy="3.2" r="1.6" fill="#ff4d63"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- Nuvem frontal abraçando a base da lua -->
+        <path class="nuvem n1" fill="url(#g-nuvem-luar)" d="M188,108 C208,108 220,94 240,95 C252,80 278,80 290,94 C306,92 322,100 332,110 C350,111 362,120 362,128 L168,128 C168,118 177,109 188,108 Z"/>
+      </svg>
+    </div>
+
+    <!-- ================= PANORAMA ALPINO TELA CHEIA (SEM CORTES) ================= -->
+    <svg class="paisagem" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <!-- Resplendor âmbar-rosado atrás da cordilheira e da vila -->
+        <radialGradient id="g-resplendor-vale" cx="50%" cy="68%" r="48%">
+          <stop offset="0" stop-color="#ffcc7a" stop-opacity="0.28"/>
+          <stop offset="0.42" stop-color="#d47a6a" stop-opacity="0.12"/>
+          <stop offset="0.75" stop-color="#3a5f9c" stop-opacity="0.08"/>
+          <stop offset="1" stop-color="#091326" stop-opacity="0"/>
+        </radialGradient>
+
+        <linearGradient id="g-cordilheira-fundo" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2b4c82"/>
+          <stop offset="0.55" stop-color="#193059"/>
+          <stop offset="1" stop-color="#0c1933"/>
+        </linearGradient>
+
+        <linearGradient id="g-montanha-sombra" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1b3764"/>
+          <stop offset="0.6" stop-color="#102344"/>
+          <stop offset="1" stop-color="#081327"/>
+        </linearGradient>
+
+        <linearGradient id="g-montanha-luar" x1="0" y1="0" x2="0.35" y2="1">
+          <stop offset="0" stop-color="#6993cc"/>
+          <stop offset="0.45" stop-color="#3b639c"/>
+          <stop offset="1" stop-color="#152b52"/>
+        </linearGradient>
+
+        <linearGradient id="g-neve-pico" x1="0" y1="0" x2="0.2" y2="1">
+          <stop offset="0" stop-color="#f2f7ff"/>
+          <stop offset="0.55" stop-color="#c3daf7"/>
+          <stop offset="1" stop-color="#7a9fd1" stop-opacity="0.5"/>
+        </linearGradient>
+
+        <linearGradient id="g-nevoa-fria" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#a8cbf5" stop-opacity="0"/>
+          <stop offset="0.5" stop-color="#b5d3f8" stop-opacity="0.22"/>
+          <stop offset="1" stop-color="#142b52" stop-opacity="0"/>
+        </linearGradient>
+
+        <radialGradient id="g-nevoa-quente" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#ffd588" stop-opacity="0.25"/>
+          <stop offset="0.55" stop-color="#f0a85a" stop-opacity="0.1"/>
+          <stop offset="1" stop-color="#f0a85a" stop-opacity="0"/>
+        </radialGradient>
+
+        <linearGradient id="g-encosta-bosque-1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#183861"/>
+          <stop offset="1" stop-color="#0a1a34"/>
+        </linearGradient>
+
+        <linearGradient id="g-encosta-bosque-2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#122d4f"/>
+          <stop offset="1" stop-color="#08152b"/>
+        </linearGradient>
+
+        <linearGradient id="g-neve-colina-longe" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#a9c6ec"/>
+          <stop offset="0.55" stop-color="#698ab9"/>
+          <stop offset="1" stop-color="#35517d"/>
+        </linearGradient>
+
+        <linearGradient id="g-neve-colina-vila" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#d7e7fc"/>
+          <stop offset="0.45" stop-color="#92b2de"/>
+          <stop offset="1" stop-color="#3f5e8e"/>
+        </linearGradient>
+
+        <linearGradient id="g-lago-congelado" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#162e57"/>
+          <stop offset="0.25" stop-color="#2d548a"/>
+          <stop offset="0.5" stop-color="#6290ca"/>
+          <stop offset="0.75" stop-color="#2d548a"/>
+          <stop offset="1" stop-color="#142a4f"/>
+        </linearGradient>
+
+        <radialGradient id="g-reflexo-ouro-lago" cx="50%" cy="42%" r="52%">
+          <stop offset="0" stop-color="#ffe7a0" stop-opacity="0.62"/>
+          <stop offset="0.45" stop-color="#f7b955" stop-opacity="0.28"/>
+          <stop offset="1" stop-color="#f7b955" stop-opacity="0"/>
+        </radialGradient>
+
+        <linearGradient id="g-casco-barco" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8c4635"/>
+          <stop offset="0.55" stop-color="#592420"/>
+          <stop offset="1" stop-color="#2d1012"/>
+        </linearGradient>
+
+        <linearGradient id="g-vela-barco" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff6dc"/>
+          <stop offset="0.58" stop-color="#f0dfb6"/>
+          <stop offset="1" stop-color="#bfd3ee"/>
+        </linearGradient>
+
+        <linearGradient id="g-vela-sombra" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#eef4ff"/>
+          <stop offset="1" stop-color="#a8c3e6"/>
+        </linearGradient>
+
+        <radialGradient id="g-reflexo-barco" cx="50%" cy="35%" r="55%">
+          <stop offset="0" stop-color="#ffe8a3" stop-opacity="0.58"/>
+          <stop offset="0.5" stop-color="#f5b856" stop-opacity="0.2"/>
+          <stop offset="1" stop-color="#f5b856" stop-opacity="0"/>
+        </radialGradient>
+
+        <linearGradient id="g-neve-frente" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#eaf2fe"/>
+          <stop offset="0.4" stop-color="#9ebce6"/>
+          <stop offset="1" stop-color="#28416b"/>
+        </linearGradient>
+
+        <radialGradient id="g-luz-janela" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#ffe296" stop-opacity="0.62"/>
+          <stop offset="0.52" stop-color="#ffbb4d" stop-opacity="0.22"/>
+          <stop offset="1" stop-color="#ffbb4d" stop-opacity="0"/>
+        </radialGradient>
+
+        <radialGradient id="g-halo-poste" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#fff6cf" stop-opacity="0.92"/>
+          <stop offset="0.38" stop-color="#ffd06b" stop-opacity="0.4"/>
+          <stop offset="1" stop-color="#ffd06b" stop-opacity="0"/>
+        </radialGradient>
+
+        <filter id="brilho" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="2.6" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+
+        <!-- Pinheiro alpino com almofadas de neve -->
+        <symbol id="pinheiro" viewBox="0 0 72 120">
+          <rect x="32" y="98" width="8" height="20" rx="2" fill="#1c1317"/>
+          <path fill="currentColor" d="M36,5 C43,18 49,26 55,32 C49,33 45,32 42,31 C49,44 57,54 63,61 C56,62 50,61 46,60 C54,74 63,86 70,95 C50,102 22,102 2,95 C9,86 18,74 26,60 C22,61 16,62 9,61 C15,54 23,44 30,31 C27,32 23,33 17,32 C23,26 29,18 36,5 Z"/>
+          <path fill="#030916" opacity=".26" d="M36,5 C43,18 49,26 55,32 C49,33 45,32 42,31 C49,44 57,54 63,61 C56,62 50,61 46,60 C54,74 63,86 70,95 C59,99 47,101 36,101 Z"/>
+          <path fill="#e7f1fd" opacity=".9" d="M36,5 C40,12 45,19 50,24 C44,25 40,22 36,24 C32,22 28,25 22,24 C27,19 32,12 36,5 Z"/>
+          <path fill="#dcebfb" opacity=".76" d="M13,59 C21,55 28,58 36,55 C44,58 51,55 59,59 C52,62 44,61 36,60 C28,61 20,62 13,59 Z"/>
+          <path fill="#dcebfb" opacity=".82" d="M5,93 C18,89 27,93 36,90 C45,93 54,89 67,93 C53,99 19,99 5,93 Z"/>
+        </symbol>
+
+        <!-- Árvore de Natal majestosa da praça -->
+        <symbol id="arvore-natal" viewBox="0 0 88 138">
+          <ellipse cx="44" cy="124" rx="38" ry="10" fill="url(#g-luz-janela)"/>
+          <g style="color:#124d39">
+            <use href="#pinheiro" x="8" y="14" width="72" height="114"/>
+          </g>
+          <path d="M28,50 Q44,59 60,48 M21,76 Q44,87 66,73 M15,103 Q44,115 72,99" fill="none" stroke="#fae08c" stroke-width="1.4" stroke-dasharray="2 3" opacity=".88"/>
+          <g filter="url(#brilho)">
+            <circle class="janela" cx="37" cy="42" r="2.2" fill="#ffe9a3"/>
+            <circle class="janela" cx="51" cy="52" r="2.2" fill="#ff5c72"/>
+            <circle class="janela" cx="29" cy="66" r="2.3" fill="#ffe9a3"/>
+            <circle class="janela" cx="46" cy="71" r="2.1" fill="#4ce6ae"/>
+            <circle class="janela" cx="59" cy="79" r="2.3" fill="#ffe9a3"/>
+            <circle class="janela" cx="24" cy="93" r="2.4" fill="#ff5c72"/>
+            <circle class="janela" cx="41" cy="97" r="2.4" fill="#ffe9a3"/>
+            <circle class="janela" cx="57" cy="101" r="2.2" fill="#4ce6ae"/>
+            <circle class="janela" cx="65" cy="92" r="2.1" fill="#ffe9a3"/>
+            <path fill="#fff7d1" d="M44,2 L46.6,11 L55.5,13.5 L46.6,16 L44,25 L41.4,16 L32.5,13.5 L41.4,11 Z"/>
+          </g>
+        </symbol>
+
+        <!-- Chalé Chocolatier Alpino de 2 andares -->
+        <symbol id="chale-alpino" viewBox="0 0 120 124">
+          <ellipse cx="60" cy="111" rx="55" ry="11" fill="url(#g-luz-janela)"/>
+          <circle class="fumaca f1" cx="86" cy="16" r="4.2" fill="#e2edfc" opacity=".38"/>
+          <circle class="fumaca f2" cx="92" cy="7" r="6" fill="#e2edfc" opacity=".24"/>
+          <rect x="80" y="22" width="12" height="26" rx="1.5" fill="#3b2328"/>
+          <rect x="78" y="20" width="16" height="5.5" rx="2.5" fill="#eaf2fe"/>
+          <polygon points="18,57 60,20 102,57 102,109 18,109" fill="#5e252e"/>
+          <polygon points="60,20 102,57 102,109 60,109" fill="#2a0f16" opacity=".44"/>
+          <!-- Vigas enxaimel e sacada com guirlanda -->
+          <rect x="18" y="68" width="84" height="3.8" fill="#33151b"/>
+          <path d="M22,69 Q41,76 60,69 Q79,76 98,69" fill="none" stroke="#226e4e" stroke-width="2.4"/>
+          <circle cx="41" cy="72.5" r="1.4" fill="#ffe394"/><circle cx="60" cy="70" r="1.4" fill="#ff5970"/><circle cx="79" cy="72.5" r="1.4" fill="#ffe394"/>
+          <line x1="37" y1="70" x2="37" y2="109" stroke="#33151b" stroke-width="2.5"/>
+          <line x1="83" y1="70" x2="83" y2="109" stroke="#33151b" stroke-width="2.5"/>
+          <!-- Telhado nevado -->
+          <polygon points="4,63 60,14 116,63 109,67 60,23 11,67" fill="#24131c"/>
+          <path d="M2,62 L60,11 L118,62 C113,66 108,65 102,61 L60,22 L18,61 C12,65 7,66 2,62 Z" fill="#ebf3fe"/>
+          <!-- Janelas quentes -->
+          <g filter="url(#brilho)">
+            <path class="janela" d="M53,43 a7,7 0 0,1 14,0 V53 H53 Z" fill="#ffe08d"/>
+            <rect class="janela" x="24" y="77" width="16" height="16" rx="2" fill="#ffdc85"/>
+            <rect class="janela" x="80" y="77" width="16" height="16" rx="2" fill="#ffdc85"/>
+          </g>
+          <path d="M60,36 V53 M53,46 H67 M32,77 V93 M24,85 H40 M88,77 V93 M80,85 H96" stroke="#4f1e26" stroke-width="1.3"/>
+          <!-- Porta acolhedora -->
+          <path d="M52,109 V83 a8,8 0 0,1 16,0 V109 Z" fill="#241117"/>
+          <circle cx="60" cy="89" r="4.3" fill="none" stroke="#2f9166" stroke-width="2.3"/>
+          <circle cx="60" cy="84.8" r="1.4" fill="#ef3e57"/>
+          <path d="M12,109 Q36,104 60,109 Q84,104 108,109 Z" fill="#dcebfb"/>
+        </symbol>
+
+        <!-- Capela da Vila com rosácea iluminada -->
+        <symbol id="capela" viewBox="0 0 104 146">
+          <ellipse cx="52" cy="133" rx="46" ry="10" fill="url(#g-luz-janela)"/>
+          <rect x="40" y="43" width="24" height="45" fill="#522634"/>
+          <rect x="52" y="43" width="12" height="45" fill="#28101a" opacity=".42"/>
+          <polygon points="34,45 52,8 70,45" fill="#22131f"/>
+          <path d="M33,45 L52,6 L71,45 C66,47 60,45 52,17 C44,45 38,47 33,45 Z" fill="#ebf3fe"/>
+          <circle cx="52" cy="5" r="2.2" fill="#ffeaad"/>
+          <rect x="17" y="79" width="70" height="52" rx="2" fill="#612937"/>
+          <rect x="52" y="79" width="35" height="52" fill="#2c1019" opacity=".44"/>
+          <path d="M6,83 L52,48 L98,83 C93,86 88,85 83,81 L52,56 L21,81 C16,85 11,86 6,83 Z" fill="#ebf3fe"/>
+          <g filter="url(#brilho)">
+            <path class="janela" d="M48,53 a4,4 0 0,1 8,0 V63 H48 Z" fill="#ffe396"/>
+            <path class="janela" d="M25,94 a5.5,5.5 0 0,1 11,0 V111 H25 Z" fill="#ffdc85"/>
+            <path class="janela" d="M68,94 a5.5,5.5 0 0,1 11,0 V111 H68 Z" fill="#ffdc85"/>
+            <circle class="janela" cx="52" cy="74" r="4.5" fill="#ffe9a6"/>
+          </g>
+          <path d="M45,131 V105 a7,7 0 0,1 14,0 V131 Z" fill="#241118"/>
+          <line x1="52" y1="98" x2="52" y2="131" stroke="#4a2530" stroke-width="1"/>
+        </symbol>
+
+        <!-- Chalé térreo aconchegante -->
+        <symbol id="casa" viewBox="0 0 94 98">
+          <ellipse cx="47" cy="88" rx="44" ry="9" fill="url(#g-luz-janela)"/>
+          <circle class="fumaca f1" cx="66" cy="14" r="3.6" fill="#dfecfc" opacity=".36"/>
+          <circle class="fumaca f2" cx="71" cy="6" r="5.2" fill="#dfecfc" opacity=".24"/>
+          <rect x="61" y="20" width="10" height="22" fill="#3c2125"/>
+          <rect x="59" y="18" width="14" height="5" rx="2.5" fill="#eaf2fe"/>
+          <rect x="14" y="47" width="66" height="41" rx="2" fill="#612731"/>
+          <rect x="47" y="47" width="33" height="41" fill="#38141e" opacity=".46"/>
+          <polygon points="4,51 47,14 90,51" fill="#261621"/>
+          <path d="M2,51 L47,12 L92,51 C88,54 84,53 79,50 L47,21 L15,50 C10,53 6,54 2,51 Z" fill="#ebf3fe"/>
+          <g filter="url(#brilho)">
+            <rect class="janela" x="21" y="57" width="14" height="14" rx="2" fill="#ffdd88"/>
+            <rect class="janela" x="59" y="57" width="14" height="14" rx="2" fill="#ffdd88"/>
+          </g>
+          <path d="M28 57 V71 M21 64 H35 M66 57 V71 M59 64 H73" stroke="#5c242e" stroke-width="1.3"/>
+          <path d="M41 88 V67 a6 6 0 0 1 12 0 V88 Z" fill="#26141a"/>
+          <circle cx="47" cy="72.5" r="3.6" fill="none" stroke="#309166" stroke-width="2.2"/>
+          <circle cx="47" cy="69.2" r="1.2" fill="#e63b52"/>
+        </symbol>
+
+        <!-- Poste vitoriano com halo quente -->
+        <symbol id="poste-luz" viewBox="0 0 36 76">
+          <ellipse cx="18" cy="70" rx="17" ry="5" fill="url(#g-luz-janela)"/>
+          <circle cx="18" cy="18" r="17" fill="url(#g-halo-poste)"/>
+          <rect x="16.6" y="24" width="2.8" height="46" rx="1" fill="#162236"/>
+          <path d="M13,70 H23 L21,66 H15 Z" fill="#162236"/>
+          <path d="M12,14 L18,8 L24,14 L22,24 H14 Z" fill="#1c2a42"/>
+          <polygon class="janela" points="14,15 22,15 20.8,23 15.2,23" fill="#fff2bf"/>
+        </symbol>
+
+        <!-- Cerca rústica nevada -->
+        <symbol id="cerca" viewBox="0 0 88 28">
+          <g fill="#2b1c26">
+            <rect x="6"  y="4" width="5" height="22" rx="1"/>
+            <rect x="29" y="5" width="5" height="21" rx="1"/>
+            <rect x="52" y="4" width="5" height="22" rx="1"/>
+            <rect x="75" y="5" width="5" height="21" rx="1"/>
+            <rect x="2"  y="10" width="84" height="3.2" rx="1"/>
+            <rect x="2"  y="18" width="84" height="3.2" rx="1"/>
+          </g>
+          <path d="M5,4 Q8.5,1.5 12,4 M28,5 Q31.5,2.5 35,5 M51,4 Q54.5,1.5 58,4 M74,5 Q77.5,2.5 81,5 M3,10 Q44,8.5 85,10" stroke="#e2effd" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </symbol>
+      </defs>
+
+      <!-- 0) Resplendor quente de horizonte atrás das montanhas -->
+      <ellipse cx="800" cy="610" rx="760" ry="290" fill="url(#g-resplendor-vale)"/>
+
+      <!-- 1) Cordilheira alpina distante (nunca cortada no topo!) -->
+      <path fill="url(#g-cordilheira-fundo)" opacity=".78" d="
+        M-40,545 L65,455 L155,505 L265,392 L370,475 L475,405 L575,488
+        L670,384 L755,456 L845,396 L935,466 L1035,376 L1140,468
+        L1245,394 L1355,480 L1470,388 L1565,460 L1640,430 V900 H-40 Z"/>
+
+      <!-- 2) Montanhas principais esculpidas pela luz da lua -->
+      <g class="montanhas-principais">
+        <path fill="url(#g-montanha-sombra)" d="
+          M-40,590 L110,462 L215,542 L345,412 L440,492 L525,548
+          L635,426 L725,504 L795,556 L895,418 L985,498 L1065,552
+          L1185,416 L1295,522 L1410,406 L1525,512 L1640,458 V900 H-40 Z"/>
+
+        <!-- Faces banhadas pelo luar -->
+        <path fill="url(#g-montanha-luar)" opacity=".86" d="
+          M110,462 L215,542 L148,554 L110,494 Z
+          M345,412 L440,492 L525,548 L402,558 L372,486 L345,454 Z
+          M635,426 L725,504 L795,556 L688,562 L662,502 L635,468 Z
+          M895,418 L985,498 L1065,552 L950,560 L922,494 L895,458 Z
+          M1185,416 L1295,522 L1222,534 L1185,462 Z
+          M1410,406 L1525,512 L1448,524 L1410,452 Z"/>
+
+        <!-- Cristas e glaciares de neve nos picos -->
+        <path fill="url(#g-neve-pico)" d="
+          M110,462 L152,494 L130,491 L118,508 L110,488 L92,498 L80,487 Z
+          M345,412 L398,456 L374,450 L361,474 L345,446 L326,460 L312,444 Z
+          M635,426 L686,470 L664,464 L651,486 L635,460 L618,472 L603,458 Z
+          M895,418 L948,464 L924,458 L911,480 L895,452 L877,466 L861,451 Z
+          M1185,416 L1238,464 L1215,457 L1202,479 L1185,450 L1166,463 L1152,449 Z
+          M1410,406 L1466,456 L1441,449 L1426,472 L1410,442 L1391,456 L1377,440 Z"/>
+      </g>
+
+      <!-- 3) Véu de bruma fria e resplendor dourado da vila -->
+      <rect x="0" y="515" width="1600" height="125" fill="url(#g-nevoa-fria)"/>
+      <ellipse cx="800" cy="675" rx="440" ry="95" fill="url(#g-nevoa-quente)"/>
+
+      <!-- 4) Encostas florestais em duas camadas de profundidade -->
+      <path fill="url(#g-encosta-bosque-1)" d="M-20,636 C190,578 360,642 555,606 C735,574 885,632 1070,596 C1265,558 1435,624 1620,588 V900 H-20 Z"/>
+      <path fill="url(#g-encosta-bosque-2)" d="M-20,676 C215,634 420,682 630,654 C825,628 995,674 1205,642 C1375,616 1505,658 1620,640 V900 H-20 Z"/>
+
+      <!-- Luzinhas distantes de chalés na montanha -->
+      <g fill="#ffde8a" opacity=".72" filter="url(#brilho)">
+        <circle cx="290" cy="636" r="1.6"/><circle cx="308" cy="632" r="1.3"/><circle cx="324" cy="638" r="1.5"/>
+        <circle cx="515" cy="624" r="1.5"/><circle cx="532" cy="620" r="1.7"/><circle cx="548" cy="625" r="1.2"/>
+        <circle cx="712" cy="628" r="1.4"/><circle cx="728" cy="623" r="1.6"/>
+        <circle cx="1045" cy="616" r="1.6"/><circle cx="1064" cy="620" r="1.3"/><circle cx="1080" cy="615" r="1.5"/>
+        <circle cx="1295" cy="626" r="1.5"/><circle cx="1314" cy="630" r="1.3"/>
+      </g>
+
+      <!-- Fileira densa de pinheiros na bruma -->
+      <g style="color:#0e2545" opacity=".94">
+        <use href="#pinheiro" x="45"   y="596" width="36" height="60"/>
+        <use href="#pinheiro" x="86"   y="582" width="44" height="72"/>
+        <use href="#pinheiro" x="138"  y="598" width="34" height="56"/>
+        <use href="#pinheiro" x="235"  y="592" width="38" height="62"/>
+        <use href="#pinheiro" x="378"  y="602" width="34" height="56"/>
+        <use href="#pinheiro" x="412"  y="588" width="42" height="68"/>
+        <use href="#pinheiro" x="476"  y="594" width="36" height="60"/>
+        <use href="#pinheiro" x="590"  y="598" width="34" height="56"/>
+        <use href="#pinheiro" x="622"  y="586" width="40" height="66"/>
+        <use href="#pinheiro" x="752"  y="592" width="36" height="58"/>
+        <use href="#pinheiro" x="854"  y="590" width="38" height="62"/>
+        <use href="#pinheiro" x="965"  y="596" width="34" height="56"/>
+        <use href="#pinheiro" x="998"  y="582" width="44" height="72"/>
+        <use href="#pinheiro" x="1128" y="586" width="40" height="66"/>
+        <use href="#pinheiro" x="1168" y="598" width="34" height="56"/>
+        <use href="#pinheiro" x="1340" y="580" width="44" height="72"/>
+        <use href="#pinheiro" x="1388" y="592" width="36" height="60"/>
+        <use href="#pinheiro" x="1475" y="576" width="46" height="76"/>
+      </g>
+
+      <!-- 5) Colinas nevadas suaves do vale -->
+      <path fill="url(#g-neve-colina-longe)" opacity=".92" d="M-20,706 C230,668 455,716 705,688 C955,660 1215,708 1620,674 V900 H-20 Z"/>
+      <path fill="url(#g-neve-colina-vila)" d="M-20,742 C255,706 505,752 795,722 C1065,694 1315,744 1620,712 V900 H-20 Z"/>
+
+      <!-- ================= VILAREJO ENCANTADO DO VALE ================= -->
+      <g class="vila-central">
+        <!-- Ala oeste (visível ao lado esquerdo do cartão no desktop!) -->
+        <g style="color:#123b33">
+          <use href="#pinheiro" x="242" y="636" width="50" height="84"/>
+          <use href="#pinheiro" x="376" y="644" width="38" height="64"/>
+          <use href="#pinheiro" x="494" y="642" width="42" height="72"/>
+        </g>
+        <use href="#chale-alpino" x="278" y="616" width="104" height="108"/>
+        <use href="#casa"         x="396" y="650" width="68"  height="70"/>
+        <use href="#poste-luz"    x="468" y="666" width="26"  height="56"/>
+        <path d="M276,684 Q330,696 386,684" fill="none" stroke="#ffe599" stroke-width="1" stroke-dasharray="2 3" opacity=".6"/>
+
+        <!-- Coração da vila (visível em todas as telas, inclusive mobile!) -->
+        <g style="color:#133f36">
+          <use href="#pinheiro" x="608" y="654" width="34" height="58"/>
+        </g>
+        <use href="#chale-alpino" x="536" y="622" width="84" height="87"/>
+        <use href="#casa"         x="628" y="650" width="58" height="60"/>
+        <use href="#cerca"        x="684" y="694" width="54" height="18"/>
+        <use href="#poste-luz"    x="732" y="666" width="26" height="55"/>
+
+        <!-- Cordão festivo de luzes entre os postes da praça -->
+        <path d="M750,680 Q800,694 850,680" fill="none" stroke="#3c2d1e" stroke-width="1"/>
+        <g fill="#ffe89e" filter="url(#brilho)">
+          <circle class="janela" cx="768" cy="685" r="1.7"/>
+          <circle class="janela" cx="784" cy="688" r="1.7" fill="#ff5e74"/>
+          <circle class="janela" cx="800" cy="689" r="1.8"/>
+          <circle class="janela" cx="816" cy="688" r="1.7" fill="#4be3ab"/>
+          <circle class="janela" cx="832" cy="685" r="1.7"/>
+        </g>
+
+        <!-- Praça central: Grande Árvore de Natal -->
+        <g style="color:#0f342c">
+          <use href="#pinheiro" x="706" y="658" width="30" height="50"/>
+          <use href="#pinheiro" x="860" y="654" width="32" height="54"/>
+        </g>
+        <use href="#arvore-natal" x="768" y="620" width="64" height="100"/>
+        <use href="#poste-luz"    x="838" y="666" width="26" height="55"/>
+
+        <!-- Capela iluminada & chalés a leste do centro -->
+        <use href="#cerca"  x="868"  y="692" width="54" height="18"/>
+        <use href="#capela" x="916"  y="598" width="72" height="102"/>
+        <use href="#casa"   x="992"  y="644" width="62" height="64"/>
+        <g style="color:#133f36">
+          <use href="#pinheiro" x="896"  y="648" width="32" height="54"/>
+          <use href="#pinheiro" x="1052" y="638" width="44" height="76"/>
+        </g>
+
+        <!-- Ala leste (visível ao lado direito do cartão no desktop!) -->
+        <use href="#poste-luz"    x="1096" y="664" width="26"  height="56"/>
+        <use href="#casa"         x="1128" y="648" width="68"  height="70"/>
+        <use href="#chale-alpino" x="1208" y="614" width="106" height="110"/>
+        <g style="color:#123b33">
+          <use href="#pinheiro" x="1186" y="644" width="38" height="64"/>
+          <use href="#pinheiro" x="1308" y="632" width="52" height="88"/>
+        </g>
+      </g>
+
+      <!-- ================= RIO NOTURNO COM REFLEXOS DOURADOS & BARQUINHO ================= -->
+      <g class="lago-vale">
+        <path fill="url(#g-lago-congelado)" opacity=".92" d="
+          M-20,784 C220,764 460,762 700,774 C930,784 1160,762 1400,772 C1490,776 1560,780 1620,784
+          L1620,865 L-20,865 Z"/>
+
+        <!-- Reflexos quentes das luzes da vila e da árvore na água -->
+        <ellipse cx="355" cy="804" rx="88"  ry="15" fill="url(#g-reflexo-ouro-lago)"/>
+        <ellipse cx="585" cy="798" rx="95"  ry="16" fill="url(#g-reflexo-ouro-lago)"/>
+        <ellipse cx="800" cy="804" rx="135" ry="20" fill="url(#g-reflexo-ouro-lago)"/>
+        <ellipse cx="965" cy="796" rx="95"  ry="16" fill="url(#g-reflexo-ouro-lago)"/>
+        <ellipse cx="1235" cy="802" rx="92" ry="15" fill="url(#g-reflexo-ouro-lago)"/>
+
+        <!-- Brilhos horizontais suaves na superfície da água -->
+        <g stroke="#fff3c9" stroke-linecap="round" opacity=".52">
+          <line class="reflexo-agua" x1="328" y1="800" x2="382" y2="800" stroke-width="1.3"/>
+          <line x1="342" y1="808" x2="372" y2="808" stroke-width="1"/>
+          <line x1="555" y1="792" x2="612" y2="792" stroke-width="1.4"/>
+          <line class="reflexo-agua" x1="570" y1="802" x2="602" y2="802" stroke-width="1.1"/>
+          <line class="reflexo-agua" x1="762" y1="792" x2="838" y2="792" stroke-width="1.5"/>
+          <line x1="776" y1="802" x2="824" y2="802" stroke-width="1.2"/>
+          <line class="reflexo-agua" x1="788" y1="812" x2="814" y2="812" stroke-width="1"/>
+          <line x1="938" y1="792" x2="992" y2="792" stroke-width="1.4"/>
+          <line class="reflexo-agua" x1="1206" y1="798" x2="1262" y2="798" stroke-width="1.3"/>
+          <line x1="1220" y1="806" x2="1250" y2="806" stroke-width="1"/>
+        </g>
+
+        <!-- Margem norte nevada do rio -->
+        <path fill="none" stroke="#e5f0fe" stroke-width="2" stroke-opacity=".62" d="
+          M-20,784 C220,764 460,762 700,774 C930,784 1160,762 1400,772 C1490,776 1560,780 1620,784"/>
+
+        <!-- Barquinho à vela iluminado navegando suavemente pelo rio -->
+        <g transform="translate(0, 800)">
+          <g class="barquinho-rota">
+            <g class="barquinho-balanco">
+              <!-- Reflexo dourado e da vela na água -->
+              <ellipse cx="4" cy="9" rx="34" ry="8" fill="url(#g-reflexo-barco)"/>
+              <path d="M-16,4 L18,4 L8,16 L-10,16 Z" fill="#dbe9fc" opacity=".16"/>
+              <line x1="-10" y1="7" x2="16" y2="7" stroke="#ffeab0" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
+              <line x1="-4" y1="11" x2="12" y2="11" stroke="#ffeab0" stroke-width="1" stroke-linecap="round" opacity=".35"/>
+
+              <!-- Esteira / marolas suaves atrás da popa -->
+              <g class="barquinho-esteira" fill="none" stroke="#e4f0ff" stroke-linecap="round">
+                <path d="M-24,2 Q-38,0 -52,3" stroke-width="1.3" opacity=".55"/>
+                <path d="M-28,6 Q-44,5 -58,8" stroke-width="1" opacity=".38"/>
+              </g>
+
+              <!-- Casco de madeira nobre (proa apontando para +x) -->
+              <path d="M-24,-6 L26,-7 C22,1 14,5 2,5 L-15,5 C-21,5 -24,1 -24,-6 Z" fill="url(#g-casco-barco)"/>
+              <path d="M-23,-5 Q2,-3 25,-6" fill="none" stroke="#e7b85c" stroke-width="1.3" stroke-linecap="round" opacity=".9"/>
+              <path d="M-20,0 Q0,2 19,0" fill="none" stroke="#220c0e" stroke-width="1" opacity=".55"/>
+
+              <!-- Mastro e retranca -->
+              <line x1="-2" y1="-7" x2="-2" y2="-43" stroke="#3a1c17" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="-2" y1="-11" x2="-19" y2="-10" stroke="#4f2920" stroke-width="1.4" stroke-linecap="round"/>
+
+              <!-- Vela principal enfunada e vela de proa -->
+              <path d="M-1,-41 Q-16,-26 -18,-11 Q-8,-13 -1,-12 Z" fill="url(#g-vela-barco)" stroke="#fff8e6" stroke-width=".5" stroke-opacity=".6"/>
+              <path d="M0,-38 Q14,-23 19,-9 Q8,-10 0,-11 Z" fill="url(#g-vela-sombra)" opacity=".92"/>
+              <path d="M-2,-43 L-11,-41 L-2,-39 Z" fill="#d92b48"/>
+
+              <!-- Lanterna de proa com halo quente -->
+              <line x1="21" y1="-7" x2="24" y2="-12" stroke="#2d1712" stroke-width="1.1"/>
+              <circle cx="24" cy="-11" r="10" fill="url(#g-halo-poste)"/>
+              <circle cx="24" cy="-11" r="2.1" fill="#fff6cc"/>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- 7) Dunas de neve aveludadas em primeiro plano -->
+      <path fill="url(#g-neve-frente)" d="M-20,842 C260,820 520,846 800,832 C1080,818 1340,846 1620,826 V900 H-20 Z"/>
+      <path fill="none" stroke="#f2f7ff" stroke-opacity=".55" stroke-width="1.8" d="M-20,842 C260,820 520,846 800,832 C1080,818 1340,846 1620,826"/>
+    </svg>
+
+    <!-- ================= FLORESTA DE PINHEIROS EMOLDURANDO AS BORDAS LATERAIS ================= -->
+    <svg class="floresta-borda floresta-esq" viewBox="0 0 420 720" preserveAspectRatio="xMinYMax meet">
+      <defs>
+        <linearGradient id="g-pinho-frente" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#0f382c"/>
+          <stop offset="0.55" stop-color="#09241e"/>
+          <stop offset="1" stop-color="#041214"/>
+        </linearGradient>
+        <linearGradient id="g-pinho-meio" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#143a4c"/>
+          <stop offset="1" stop-color="#081a2b"/>
+        </linearGradient>
+        <linearGradient id="g-neve-canto-esq" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#9cbbe6"/>
+          <stop offset="0.45" stop-color="#3f5e8e"/>
+          <stop offset="1" stop-color="#1b3257"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Pinheiro médio orgânico em segundo plano na névoa (ancorado até a neve) -->
+      <path fill="url(#g-pinho-meio)" opacity=".84" d="
+        M248,270 C264,306 280,336 296,360 C280,363 270,360 262,356
+        C280,394 298,426 316,454 C298,458 286,454 276,448
+        C298,492 318,536 338,576 C318,582 302,578 290,572
+        C314,616 336,656 356,690 L140,690
+        C160,656 182,616 206,572 C194,578 178,582 158,576
+        C178,536 198,492 220,448 C210,454 198,458 180,454
+        C198,426 216,394 234,356 C226,360 216,363 200,360
+        C216,336 232,306 248,270 Z"/>
+
+      <!-- Pinheiro gigante completo na lateral esquerda (sem cortes nas bordas) -->
+      <g>
+        <rect x="135" y="588" width="14" height="86" rx="3" fill="#171015"/>
+        <path fill="url(#g-pinho-frente)" d="
+          M142,96
+          C159,134 176,164 195,188 C179,192 167,189 158,184
+          C179,228 201,266 222,294 C201,300 184,296 171,290
+          C197,344 224,390 248,424 C224,431 202,427 185,420
+          C213,482 242,536 268,578 C216,600 180,600 142,600
+          C104,600 68,600 16,578
+          C42,536 71,482 99,420 C82,427 60,431 36,424
+          C60,390 87,344 113,290 C100,296 83,300 62,294
+          C83,266 105,228 126,184 C117,189 105,192 89,188
+          C108,164 125,134 142,96 Z"/>
+        <path fill="#030a14" opacity=".24" d="
+          M142,96
+          C159,134 176,164 195,188 C179,192 167,189 158,184
+          C179,228 201,266 222,294 C201,300 184,296 171,290
+          C197,344 224,390 248,424 C224,431 202,427 185,420
+          C213,482 242,536 268,578 C216,600 180,600 142,600 Z"/>
+        <!-- Almofadas de neve nos dois lados dos galhos -->
+        <path fill="#dbeafa" opacity=".84" d="
+          M142,96 C151,113 160,127 170,139 C158,141 149,136 142,139 C135,136 126,141 114,139 C124,127 133,113 142,96 Z
+          M91,186 C109,180 126,184 142,180 C158,184 175,180 193,186 C175,191 158,188 142,187 C126,188 109,191 91,186 Z
+          M64,292 C89,284 115,290 142,284 C169,290 195,284 220,292 C195,298 169,294 142,293 C115,294 89,298 64,292 Z
+          M38,421 C71,411 106,419 142,412 C178,419 213,411 246,421 C213,429 178,424 142,423 C106,424 71,429 38,421 Z
+          M18,575 C60,562 100,572 142,564 C184,572 224,562 266,575 C222,591 62,591 18,575 Z"/>
+      </g>
+
+      <!-- Segundo pinheiro de primeiro plano ancorado na colina nevada -->
+      <g>
+        <path fill="#071b18" d="
+          M242,362 C258,398 274,428 292,452 C276,455 264,452 256,448
+          C276,488 296,524 316,554 C298,558 286,555 276,550
+          C298,594 318,638 338,686 L146,686
+          C166,638 186,594 208,550 C198,555 186,558 168,554
+          C188,524 208,488 228,448 C220,452 208,455 192,452
+          C210,428 226,398 242,362 Z"/>
+        <path fill="#d6e7fa" opacity=".76" d="
+          M242,362 C250,378 258,392 267,404 C255,406 248,402 242,405 C236,402 229,406 218,404 C226,392 234,378 242,362 Z
+          M172,553 C196,547 219,552 242,547 C265,552 288,547 312,553 C286,562 198,562 172,553 Z"/>
+      </g>
+
+      <!-- Duna de neve de canto (estendida além da borda para cobrir paralaxe) -->
+      <path fill="url(#g-neve-canto-esq)" d="M-45,624 C85,612 225,652 395,735 H-45 Z"/>
+      <path fill="#d8e9fc" opacity=".62" d="M-45,624 C75,614 195,642 335,704 C205,658 85,634 -45,642 Z"/>
+
+      <!-- Pontos de luz mágica dourada entre os galhos -->
+      <g fill="#ffe79e">
+        <circle class="janela" cx="104" cy="232" r="2.5" opacity=".85"/>
+        <circle class="janela" cx="152" cy="318" r="2.2" opacity=".78"/>
+        <circle class="janela" cx="78"  cy="376" r="2.7" opacity=".9"/>
+        <circle class="janela" cx="212" cy="456" r="2.4" opacity=".82"/>
+        <circle class="janela" cx="136" cy="502" r="2.8" opacity=".85"/>
+        <circle class="janela" cx="258" cy="542" r="2.2" opacity=".72"/>
+      </g>
+    </svg>
+
+    <svg class="floresta-borda floresta-dir" viewBox="0 0 420 720" preserveAspectRatio="xMaxYMax meet">
+      <defs>
+        <linearGradient id="g-neve-canto-dir" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#9cbbe6"/>
+          <stop offset="0.45" stop-color="#3f5e8e"/>
+          <stop offset="1" stop-color="#1b3257"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Pinheiro médio orgânico em segundo plano na névoa -->
+      <path fill="url(#g-pinho-meio)" opacity=".84" d="
+        M166,288 C182,324 198,354 214,378 C198,381 188,378 180,374
+        C198,412 216,444 234,472 C216,476 204,472 194,466
+        C216,510 236,554 256,592 C236,598 220,594 208,588
+        C230,628 250,662 268,690 L64,690
+        C82,662 102,628 124,588 C112,594 96,598 76,592
+        C96,554 116,510 138,466 C128,472 116,476 98,472
+        C116,444 134,412 152,374 C144,378 134,381 118,378
+        C134,354 150,324 166,288 Z"/>
+
+      <!-- Pinheiro gigante completo na lateral direita (sem cortes nas bordas) -->
+      <g>
+        <rect x="271" y="592" width="14" height="84" rx="3" fill="#171015"/>
+        <path fill="url(#g-pinho-frente)" d="
+          M278,114
+          C295,150 312,178 330,202 C314,206 302,203 292,198
+          C314,240 335,276 356,304 C335,310 318,306 306,300
+          C331,352 357,396 382,430 C357,437 335,433 318,426
+          C346,486 374,538 400,580 C348,602 314,602 278,602
+          C242,602 208,602 156,580
+          C182,538 210,486 238,426 C221,433 199,437 174,430
+          C199,396 225,352 250,300 C238,306 221,310 200,304
+          C221,276 242,240 264,198 C254,203 242,206 226,202
+          C244,178 261,150 278,114 Z"/>
+        <path fill="#030a14" opacity=".24" d="
+          M278,114
+          C295,150 312,178 330,202 C314,206 302,203 292,198
+          C314,240 335,276 356,304 C335,310 318,306 306,300
+          C331,352 357,396 382,430 C357,437 335,433 318,426
+          C346,486 374,538 400,580 C348,602 314,602 278,602 Z"/>
+        <path fill="#dbeafa" opacity=".84" d="
+          M278,114 C286,130 295,144 305,156 C293,158 285,153 278,156 C271,153 263,158 251,156 C261,144 270,130 278,114 Z
+          M228,200 C245,194 262,198 278,194 C294,198 311,194 328,200 C311,205 294,202 278,201 C262,202 245,205 228,200 Z
+          M202,302 C227,294 252,300 278,294 C304,300 329,294 354,302 C329,308 304,304 278,303 C252,304 227,308 202,302 Z
+          M176,427 C208,417 242,425 278,418 C314,425 348,417 380,427 C348,435 314,430 278,429 C242,430 208,435 176,427 Z
+          M158,577 C200,564 238,574 278,566 C318,574 356,564 398,577 C354,593 202,593 158,577 Z"/>
+      </g>
+
+      <!-- Segundo pinheiro de primeiro plano ancorado na colina nevada -->
+      <g>
+        <path fill="#071b18" d="
+          M182,378 C197,412 213,440 230,464 C215,467 203,464 195,460
+          C214,498 233,532 252,562 C235,566 223,563 214,558
+          C235,600 254,642 274,688 L90,688
+          C110,642 129,600 150,558 C141,563 129,566 112,562
+          C131,532 150,498 169,460 C161,464 149,467 134,464
+          C151,440 167,412 182,378 Z"/>
+        <path fill="#d6e7fa" opacity=".76" d="
+          M182,378 C189,393 197,406 206,418 C195,420 188,416 182,419 C176,416 169,420 158,418 C167,406 175,393 182,378 Z
+          M116,561 C138,555 160,560 182,555 C204,560 226,555 248,561 C224,570 140,570 116,561 Z"/>
+      </g>
+
+      <!-- Duna de neve de canto (estendida além da borda para cobrir paralaxe) -->
+      <path fill="url(#g-neve-canto-dir)" d="M465,628 C335,616 195,656 25,735 H465 Z"/>
+      <path fill="#d8e9fc" opacity=".62" d="M465,628 C345,618 225,646 85,706 C215,660 335,638 465,646 Z"/>
+
+      <!-- Pontos de luz mágica dourada entre os galhos -->
+      <g fill="#ffe79e">
+        <circle class="janela" cx="316" cy="242" r="2.5" opacity=".85"/>
+        <circle class="janela" cx="268" cy="332" r="2.2" opacity=".78"/>
+        <circle class="janela" cx="342" cy="388" r="2.7" opacity=".9"/>
+        <circle class="janela" cx="206" cy="466" r="2.4" opacity=".82"/>
+        <circle class="janela" cx="284" cy="512" r="2.8" opacity=".85"/>
+        <circle class="janela" cx="164" cy="552" r="2.2" opacity=".72"/>
+      </g>
+    </svg>
+
+    <!-- ================= MOLDURA SUPERIOR DE RAMOS DE PINHEIRO, PINHAS & LUZES ================= -->
+    <svg class="ramo-topo ramo-esq" viewBox="0 0 320 150">
+      <defs>
+        <linearGradient id="g-ramo-pinho" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#09231a"/>
+          <stop offset="0.55" stop-color="#164d38"/>
+          <stop offset="1" stop-color="#246f51"/>
+        </linearGradient>
+        <linearGradient id="g-pinha-ouro" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fbe19c"/>
+          <stop offset="0.5" stop-color="#c48a32"/>
+          <stop offset="1" stop-color="#633d0c"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#g-ramo-pinho)" d="M-12,-12 L308,-12 C280,16 242,24 208,18 C228,32 210,48 174,40 C190,58 162,70 128,56 C138,76 108,88 76,70 C84,96 52,110 24,90 C26,116 4,130 -12,118 Z"/>
+      <path fill="#071a13" opacity=".55" d="M-12,-12 L238,-12 C210,12 176,16 146,14 C158,28 136,40 106,32 C112,50 86,60 58,48 C60,68 34,80 10,66 L-12,84 Z"/>
+      <path fill="#e2effd" opacity=".46" d="M0,2 C48,18 104,16 156,6 C118,22 70,28 20,20 Z M12,48 C36,54 64,52 86,42 C64,58 36,60 12,48 Z"/>
+      <!-- Pinha dourada artesanal -->
+      <g transform="translate(88, 36) rotate(18)">
+        <ellipse cx="10" cy="13" rx="8.5" ry="12" fill="url(#g-pinha-ouro)"/>
+        <path d="M3,9 Q10,13 17,9 M2,14 Q10,18 18,14 M4,19 Q10,22 16,19" fill="none" stroke="#4f2f07" stroke-width="1.2"/>
+      </g>
+      <!-- Bagas de azevinho -->
+      <circle cx="54"  cy="48" r="4.8" fill="#d92642"/><circle cx="63" cy="45" r="4.2" fill="#b31830"/><circle cx="58" cy="39" r="4.5" fill="#ee3e58"/>
+      <circle cx="152" cy="24" r="4.2" fill="#d92642"/><circle cx="160" cy="21" r="3.8" fill="#b31830"/>
+      <circle cx="52.8" cy="46.4" r="1.3" fill="#fff" opacity=".75"/>
+      <circle cx="150.8" cy="22.6" r="1.2" fill="#fff" opacity=".75"/>
+    </svg>
+
+    <svg class="ramo-topo ramo-dir" viewBox="0 0 320 150">
+      <path fill="url(#g-ramo-pinho)" d="M-12,-12 L308,-12 C280,16 242,24 208,18 C228,32 210,48 174,40 C190,58 162,70 128,56 C138,76 108,88 76,70 C84,96 52,110 24,90 C26,116 4,130 -12,118 Z"/>
+      <path fill="#071a13" opacity=".55" d="M-12,-12 L238,-12 C210,12 176,16 146,14 C158,28 136,40 106,32 C112,50 86,60 58,48 C60,68 34,80 10,66 L-12,84 Z"/>
+      <path fill="#e2effd" opacity=".46" d="M0,2 C48,18 104,16 156,6 C118,22 70,28 20,20 Z M12,48 C36,54 64,52 86,42 C64,58 36,60 12,48 Z"/>
+      <g transform="translate(88, 36) rotate(18)">
+        <ellipse cx="10" cy="13" rx="8.5" ry="12" fill="url(#g-pinha-ouro)"/>
+        <path d="M3,9 Q10,13 17,9 M2,14 Q10,18 18,14 M4,19 Q10,22 16,19" fill="none" stroke="#4f2f07" stroke-width="1.2"/>
+      </g>
+      <circle cx="54"  cy="48" r="4.8" fill="#d92642"/><circle cx="63" cy="45" r="4.2" fill="#b31830"/><circle cx="58" cy="39" r="4.5" fill="#ee3e58"/>
+      <circle cx="152" cy="24" r="4.2" fill="#d92642"/><circle cx="160" cy="21" r="3.8" fill="#b31830"/>
+      <circle cx="52.8" cy="46.4" r="1.3" fill="#fff" opacity=".75"/>
+      <circle cx="150.8" cy="22.6" r="1.2" fill="#fff" opacity=".75"/>
+    </svg>
+
+    <ul id="pisca-pisca"></ul>
+
+    <!-- Bolas natalinas de cristal & ouro -->
+    <div class="enfeite enfeite-ponta" style="--x: 4.5%;  --fio: 82px;  --cor: #c91e3a; --atraso: 0s"></div>
+    <div class="enfeite"               style="--x: 11.5%; --fio: 152px; --cor: #daa538; --atraso: .7s"></div>
+    <div class="enfeite"               style="--x: 18%;   --fio: 84px;  --cor: #186b4b; --atraso: 1.3s"></div>
+    <div class="enfeite"               style="--x: 84%;   --fio: 78px;  --cor: #186b4b; --atraso: .4s"></div>
+    <div class="enfeite"               style="--x: 90%;   --fio: 146px; --cor: #c91e3a; --atraso: 1s"></div>
+    <div class="enfeite enfeite-ponta" style="--x: 95.5%; --fio: 68px;  --cor: #daa538; --atraso: 1.6s"></div>
+
+    <!-- Vinheta cinematográfica suave para destacar o cartão central -->
+    <div class="vinheta-cenario"></div>
+  </div>
+
+  <canvas id="neve" aria-hidden="true"></canvas>
+
+  <!-- ================= CARTÃO PRINCIPAL · ALTA CONFEITARIA & OURO ================= -->
+  <main class="card" id="card">
+    <div class="clip-raios" aria-hidden="true">
+      <div class="raios"></div>
+      <div class="raios raios-secundarios"></div>
+    </div>
+
+    <!-- Brilho interativo sutil que acompanha o cursor -->
+    <div class="brilho-cursor" aria-hidden="true"></div>
+
+    <!-- Moldura dupla em filigrana dourada Art Nouveau -->
+    <div class="moldura-interna" aria-hidden="true">
+      <span class="canto canto-se"></span>
+      <span class="canto canto-sd"></span>
+      <span class="canto canto-ie"></span>
+      <span class="canto canto-id"></span>
+    </div>
+
+    <!-- Brasão botânico de azevinho, folhas de cacau douradas e rubis -->
+    <svg class="azevinho" viewBox="0 0 200 82" aria-hidden="true">
+      <defs>
+        <linearGradient id="g-ouro-ramo" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff6d4"/>
+          <stop offset="0.48" stop-color="#e7b854"/>
+          <stop offset="1" stop-color="#9a6815"/>
+        </linearGradient>
+        <linearGradient id="g-folha-esq" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#31946b"/>
+          <stop offset="1" stop-color="#10442e"/>
+        </linearGradient>
+        <linearGradient id="g-folha-dir" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2a835e"/>
+          <stop offset="1" stop-color="#0d3826"/>
+        </linearGradient>
+        <radialGradient id="g-baga" cx="35%" cy="30%" r="65%">
+          <stop offset="0" stop-color="#ff94a4"/>
+          <stop offset="0.3" stop-color="#e32644"/>
+          <stop offset="1" stop-color="#6e0919"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Arco pontilhado e arabescos dourados -->
+      <path d="M40 50 Q100 14 160 50" fill="none" stroke="url(#g-ouro-ramo)" stroke-width="1.2" stroke-dasharray="2 3.2" opacity=".82"/>
+      <path d="M58 44 C38 38 22 39 8 46 M48 40 L37 31 M33 40 L22 33" fill="none" stroke="url(#g-ouro-ramo)" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M142 44 C162 38 178 39 192 46 M152 40 L163 31 M167 40 L178 33" fill="none" stroke="url(#g-ouro-ramo)" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="8" cy="46" r="2.2" fill="#fce7a6"/>
+      <circle cx="192" cy="46" r="2.2" fill="#fce7a6"/>
+
+      <!-- Folhas de azevinho esculpidas -->
+      <g>
+        <path fill="url(#g-folha-esq)" stroke="#389c71" stroke-width=".65" d="M98 46 C83 28 59 18 28 24 C36 29 33 37 41 40 C35 45 40 52 49 51 C52 58 62 58 68 53 C77 59 87 55 98 46Z"/>
+        <path fill="none" stroke="url(#g-ouro-ramo)" stroke-width="1.25" stroke-linecap="round" opacity=".85" d="M96 46 C74 37 53 31 34 28"/>
+      </g>
+
+      <g transform="translate(200,0) scale(-1,1)">
+        <path fill="url(#g-folha-dir)" stroke="#2c845e" stroke-width=".65" d="M98 46 C83 28 59 18 28 24 C36 29 33 37 41 40 C35 45 40 52 49 51 C52 58 62 58 68 53 C77 59 87 55 98 46Z"/>
+        <path fill="none" stroke="url(#g-ouro-ramo)" stroke-width="1.25" stroke-linecap="round" opacity=".85" d="M96 46 C74 37 53 31 34 28"/>
+      </g>
+
+      <!-- Trio de bagas rubi & trufa dourada superior -->
+      <circle cx="90.5" cy="45" r="8.8" fill="url(#g-baga)"/>
+      <circle cx="109.5" cy="45" r="8.8" fill="url(#g-baga)"/>
+      <circle cx="100" cy="32.5" r="9.4" fill="url(#g-baga)"/>
+      <circle cx="88" cy="41.8" r="2.2" fill="#fff" opacity=".78"/>
+      <circle cx="107" cy="41.8" r="2.2" fill="#fff" opacity=".74"/>
+      <circle cx="97.2" cy="29" r="2.4" fill="#fff" opacity=".84"/>
+
+      <!-- Estrela norte em folha de ouro -->
+      <path fill="#fff5cc" d="M100 5 L102 11.4 L108.4 13.4 L102 15.4 L100 21.8 L98 15.4 L91.6 13.4 L98 11.4 Z"/>
+    </svg>
+
+    <!-- ================= TELA 1: CÓDIGO SECRETO ================= -->
+    <section id="tela-codigo" class="tela ativa">
+      <span class="emblema-topo">
+        <span class="sobretitulo">✦ Sorteio Especial ✦</span>
+      </span>
+
+      <h1>Choco Oculto</h1>
+
+      <div class="divisor" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 36 20" width="32" height="18">
+          <path fill="currentColor" opacity=".65" d="M4 10 L8 7.5 L12 10 L8 12.5 Z M24 10 L28 7.5 L32 10 L28 12.5 Z"/>
+          <path fill="currentColor" d="M18 1 L20.2 7.8 L27 10 L20.2 12.2 L18 19 L15.8 12.2 L9 10 L15.8 7.8 Z"/>
+        </svg>
+        <span></span>
+      </div>
+
+      <p class="subtitulo">Digite o código secreto que você recebeu para revelar quem você vai presentear.</p>
+
+      <form id="form-codigo" autocomplete="off">
+        <label class="campo">
+          <span class="campo-rotulo">Seu código exclusivo</span>
+          <span class="input-moldura">
+            <input type="text" id="codigo" placeholder="••••••" maxlength="10" spellcheck="false" autocapitalize="characters" autocorrect="off" enterkeyhint="go" required>
+          </span>
+        </label>
+
+        <button type="submit" class="botao-principal">
+          <span class="botao-conteudo">
+            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z"/></svg>
+            <span>Descobrir meu choco</span>
+            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z"/></svg>
+          </span>
+        </button>
+      </form>
+
+      <p id="erro" class="erro" role="alert"></p>
+    </section>
+
+    <!-- ================= TELA 2: CAIXA DE PRESENTE LUXO ================= -->
+    <section id="tela-presente" class="tela">
+      <span class="emblema-topo">
+        <span class="sobretitulo">Olá, <strong id="nome-participante"></strong></span>
+      </span>
+      <h2 class="titulo-secundario">Seu presente chegou</h2>
+
+      <button type="button" class="presente" id="presente" aria-label="Abrir presente">
+        <span class="brilho-presente" aria-hidden="true"></span>
+        <span class="estrelas-presente" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i>
+        </span>
+
+        <svg class="presente-svg" viewBox="0 0 220 236" aria-hidden="true">
+          <defs>
+            <linearGradient id="p-caixa" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c9253f"/>
+              <stop offset="0.52" stop-color="#8f1328"/>
+              <stop offset="1" stop-color="#470713"/>
+            </linearGradient>
+            <linearGradient id="p-tampa" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#df3651"/>
+              <stop offset="0.5" stop-color="#a81830"/>
+              <stop offset="1" stop-color="#5d0a1a"/>
+            </linearGradient>
+            <linearGradient id="p-ouro-v" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#b8811f"/>
+              <stop offset="0.35" stop-color="#fff4c7"/>
+              <stop offset="0.68" stop-color="#e4b34c"/>
+              <stop offset="1" stop-color="#8f6010"/>
+            </linearGradient>
+            <linearGradient id="p-laco-esq" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff5ca"/>
+              <stop offset="0.48" stop-color="#e7b852"/>
+              <stop offset="1" stop-color="#946310"/>
+            </linearGradient>
+            <radialGradient id="p-selo-ouro" cx="36%" cy="32%" r="68%">
+              <stop offset="0" stop-color="#fff7d6"/>
+              <stop offset="0.45" stop-color="#e4b248"/>
+              <stop offset="1" stop-color="#8c5c0d"/>
+            </radialGradient>
+            <radialGradient id="p-luz-magica" cx="50%" cy="65%" r="55%">
+              <stop offset="0" stop-color="#fffbe6"/>
+              <stop offset="0.45" stop-color="#fce083" stop-opacity="0.82"/>
+              <stop offset="1" stop-color="#fce083" stop-opacity="0"/>
+            </radialGradient>
+            <!-- Padrão adamascado de confeitaria fina -->
+            <pattern id="p-padrao" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" fill="#ffd98e" opacity=".08"/>
+              <circle cx="12" cy="12" r="1.3" fill="#fff" opacity=".16"/>
+            </pattern>
+          </defs>
+
+          <ellipse class="svg-sombra" cx="110" cy="218" rx="76" ry="12" fill="#020510" opacity=".62"/>
+          <ellipse class="svg-luz-interna" cx="110" cy="110" rx="74" ry="56" fill="url(#p-luz-magica)"/>
+
+          <g class="svg-caixa">
+            <rect x="36" y="98" width="148" height="114" rx="13" fill="url(#p-caixa)"/>
+            <rect x="36" y="98" width="148" height="114" rx="13" fill="url(#p-padrao)"/>
+            <path d="M110 98 H171 a13 13 0 0 1 13 13 V199 a13 13 0 0 1 -13 13 H110 Z" fill="#000" opacity=".16"/>
+            <rect x="36" y="98" width="148" height="16" fill="#240208" opacity=".42"/>
+            <!-- Fitas acetinadas cruzadas -->
+            <rect x="36" y="145" width="148" height="21" fill="url(#p-ouro-v)" opacity=".94"/>
+            <rect x="96" y="98" width="28" height="114" fill="url(#p-ouro-v)"/>
+            <!-- Medalhão / selo dourado de confeitaria no cruzamento das fitas -->
+            <circle cx="110" cy="155.5" r="16.5" fill="#613d07" opacity=".45"/>
+            <circle cx="110" cy="154.5" r="15.5" fill="url(#p-selo-ouro)" stroke="#fff4c8" stroke-width=".9"/>
+            <circle cx="110" cy="154.5" r="12" fill="none" stroke="#87580c" stroke-width=".8" stroke-dasharray="1.8 1.8"/>
+            <path fill="#fff8de" d="M110 146.5 L112 152.5 L118 154.5 L112 156.5 L110 162.5 L108 156.5 L102 154.5 L108 152.5 Z"/>
+            <rect x="36.5" y="98.5" width="147" height="113" rx="12.5" fill="none" stroke="#ffdca0" stroke-opacity=".24"/>
+          </g>
+
+          <g class="svg-tampa">
+            <!-- Pontas do laço -->
+            <path d="M104 61 C90 43 70 43 60 57 L70 63 L64 72 C78 63 93 61 106 67 Z" fill="#b57f1f"/>
+            <path d="M116 61 C130 43 150 43 160 57 L150 63 L156 72 C142 63 127 61 114 67 Z" fill="#b57f1f"/>
+            <!-- Voltas esculturais do laço -->
+            <path d="M108 63 C91 23 48 26 52 54 C55 70 85 70 108 65 Z" fill="url(#p-laco-esq)"/>
+            <path d="M104 60 C90 36 63 37 65 53 C66 61 87 62 104 60 Z" fill="#6b4406" opacity=".46"/>
+            <path d="M112 63 C129 23 172 26 168 54 C165 70 135 70 112 65 Z" fill="url(#p-laco-esq)"/>
+            <path d="M116 60 C130 36 157 37 155 53 C154 61 133 62 116 60 Z" fill="#6b4406" opacity=".46"/>
+            <!-- Nó central -->
+            <rect x="96" y="48" width="28" height="23" rx="9.5" fill="url(#p-ouro-v)"/>
+            <rect x="99" y="49.5" width="22" height="6" rx="3" fill="#fff9e0" opacity=".6"/>
+            <!-- Tampa -->
+            <rect x="26" y="65" width="168" height="37" rx="9.5" fill="url(#p-tampa)"/>
+            <rect x="26" y="65" width="168" height="37" rx="9.5" fill="url(#p-padrao)"/>
+            <path d="M110 65 H184.5 a9.5 9.5 0 0 1 9.5 9.5 V92.5 a9.5 9.5 0 0 1 -9.5 9.5 H110 Z" fill="#000" opacity=".15"/>
+            <rect x="95" y="65" width="30" height="37" fill="url(#p-ouro-v)"/>
+            <rect x="26.5" y="65.5" width="167" height="36" rx="9" fill="none" stroke="#ffe7b8" stroke-opacity=".34"/>
+          </g>
+        </svg>
+      </button>
+
+      <p class="instrucao">
+        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z"/></svg>
+        <span>Toque no presente para abrir</span>
+        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z"/></svg>
+      </p>
+    </section>
+
+    <!-- ================= TELA 3: REVELAÇÃO ================= -->
+    <section id="tela-revelacao" class="tela">
+      <span class="emblema-topo">
+        <span class="sobretitulo">✦ Seu choco oculto é ✦</span>
+      </span>
+
+      <div class="palco-nome">
+        <span class="halo-nome" aria-hidden="true"></span>
+        <span class="ornamento-palco ornamento-topo" aria-hidden="true"></span>
+        <h2 id="nome-amigo"></h2>
+        <span class="ornamento-palco ornamento-base" aria-hidden="true"></span>
+      </div>
+
+      <div class="divisor" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 36 20" width="30" height="16">
+          <path fill="currentColor" opacity=".65" d="M4 10 L8 7.5 L12 10 L8 12.5 Z M24 10 L28 7.5 L32 10 L28 12.5 Z"/>
+          <path fill="currentColor" d="M18 1 L20.2 7.8 L27 10 L20.2 12.2 L18 19 L15.8 12.2 L9 10 L15.8 7.8 Z"/>
+        </svg>
+        <span></span>
+      </div>
+
+      <button type="button" id="btn-voltar" class="botao-secundario">Fechar revelação</button>
+    </section>
+  </main>
+
+  <script src="dados.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
